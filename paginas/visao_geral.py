@@ -3,6 +3,7 @@
 # cobertura no topo e do perfil rapido de uf no rodape
 # edited 25-11-2026 (TP5): entrou a secao "Do dado ao insight", que mostra o ciclo de ciencia
 # de dados do projeto em cinco passos, com os numeros de cada um e o atalho para a pagina
+# edited 06-12-2026: o grafico do perfil de UF ganhou titulo dentro da propria figura
 
 import pandas as pd
 import plotly.express as px
@@ -195,9 +196,10 @@ with direita:
         color=perfil["diferenca"] > 0,
         color_discrete_map={True: "#2ca02c", False: "#d62728"},
         labels={"diferenca": "Diferença para a média nacional (p.p.)", "indicador_ods": ""},
-        height=360,
+        height=380,
+        title=f"{uf_escolhida} contra a média nacional, por meta",
     )
-    grafico.update_layout(showlegend=False, margin=dict(l=0, r=0, t=10, b=0))
+    grafico.update_layout(showlegend=False, margin=dict(l=0, r=0, t=50, b=0))
     st.plotly_chart(grafico, width="stretch")
 
 marcada = uf_escolhida in st.session_state.cesta

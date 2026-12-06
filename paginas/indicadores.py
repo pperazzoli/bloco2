@@ -1,5 +1,6 @@
 # paginas/indicadores.py - exploracao interativa dos indicadores da ods 4
 # criado 21-09-2026
+# edited 06-12-2026: os graficos ganharam titulo dentro da propria figura
 
 import pandas as pd
 import plotly.express as px
@@ -79,11 +80,12 @@ with aba_grafico:
         labels={"valor": f"% · {int(recorte['ano'].max())}", "uf": "", "regiao": "Região"},
         height=max(420, 18 * len(recorte)),
         hover_data=["indicador_ods", "ano", "fonte"],
+        title=f"{indicador}, por UF ({int(recorte['ano'].max())})",
     )
     if mostrar_media:
         grafico.add_vline(x=media, line_dash="dash", line_color="#555",
                           annotation_text=f"média {media:.1f}%")
-    grafico.update_layout(margin=dict(l=0, r=0, t=10, b=0), yaxis=dict(autorange="reversed"))
+    grafico.update_layout(margin=dict(l=0, r=0, t=50, b=0), yaxis=dict(autorange="reversed"))
     st.plotly_chart(grafico, width="stretch")
 
 with aba_mapa:
@@ -107,9 +109,10 @@ with aba_mapa:
             hover_name="uf",
             hover_data={"cod_uf": False, "valor": ":.1f", "regiao": True},
             labels={"valor": "%"},
+            title=f"{indicador}, no mapa das UFs",
         )
         mapa.update_geos(fitbounds="locations", visible=False)
-        mapa.update_layout(margin=dict(l=0, r=0, t=0, b=0), height=520)
+        mapa.update_layout(margin=dict(l=0, r=0, t=40, b=0), height=520)
         st.plotly_chart(mapa, width="stretch")
         st.caption("Vermelho indica maior carência no indicador selecionado.")
 
@@ -146,9 +149,10 @@ with aba_comparar:
             color_discrete_map=utils.CORES_REGIAO,
             text="uf",
             height=520,
+            title="Dois indicadores lado a lado, uma UF por ponto",
         )
         dispersao.update_traces(textposition="top center")
-        dispersao.update_layout(margin=dict(l=0, r=0, t=10, b=0))
+        dispersao.update_layout(margin=dict(l=0, r=0, t=50, b=0))
         st.plotly_chart(dispersao, width="stretch")
         correlacao = matriz[[eixo_x, eixo_y]].corr().iloc[0, 1]
         st.caption(f"Correlação de Pearson entre os dois indicadores: **{correlacao:.2f}**")

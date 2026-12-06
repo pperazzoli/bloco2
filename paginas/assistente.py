@@ -8,6 +8,7 @@
 # O que a pagina mostra ao lado de cada resposta e o que torna a conversa auditavel: o
 # grafico dos dados por tras dela, as fontes, a conferencia dos numeros e, se o usuario
 # quiser, o bloco de dados exatamente como o modelo o leu.
+# edited 06-12-2026: os dois graficos ganharam titulo dentro da propria figura
 
 import pandas as pd
 import plotly.express as px
@@ -44,10 +45,10 @@ def grafico_do_indice(destaque):
         tabela, x="indice_prioridade", y="uf", orientation="h", color="grupo",
         color_discrete_map={"citada na resposta": "#1f6f4a", "demais UFs": "#c9d6ce"},
         labels={"indice_prioridade": "Índice de prioridade (0 a 100)", "uf": "", "grupo": ""},
-        height=520,
+        height=540,
+        title="Índice de prioridade das 27 UFs, com as citadas na resposta em destaque",
     )
-    figura.update_layout(margin=dict(l=0, r=0, t=10, b=0), yaxis=dict(autorange="reversed"),
-                         legend=dict(orientation="h", y=1.04))
+    figura.update_layout(margin=dict(l=0, r=0, t=50, b=0), yaxis=dict(autorange="reversed"))
     return figura
 
 
@@ -62,10 +63,11 @@ def grafico_dos_indicadores(ufs):
     tabela["indicador"] = tabela["indicador"].map(lambda nome: nome if len(nome) <= 40 else nome[:37] + "...")
     figura = px.bar(
         tabela, x="valor", y="indicador", color="serie", barmode="group", orientation="h",
-        labels={"valor": "%", "indicador": "", "serie": ""}, height=140 + 60 * len(matriz.columns),
+        labels={"valor": "%", "indicador": "", "serie": ""}, height=180 + 60 * len(matriz.columns),
         color_discrete_map={"Média das UFs": "#9aa5a0"},
+        title="Indicadores das UFs citadas, ao lado da média das UFs",
     )
-    figura.update_layout(margin=dict(l=0, r=0, t=10, b=0), legend=dict(orientation="h", y=1.06))
+    figura.update_layout(margin=dict(l=0, r=0, t=50, b=0))
     return figura
 
 

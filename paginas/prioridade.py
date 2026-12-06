@@ -1,5 +1,6 @@
 # paginas/prioridade.py - indice de prioridade de investimento e reporte esg
 # criado 21-09-2026
+# edited 06-12-2026: os graficos ganharam titulo dentro da propria figura
 
 import plotly.express as px
 import streamlit as st
@@ -68,8 +69,9 @@ grafico = px.bar(
     labels={"indice_prioridade": "Índice de prioridade (0 a 100)", "uf": "", "regiao": "Região"},
     height=max(400, 26 * quantos),
     text="indice_prioridade",
+    title=f"As {quantos} UFs de maior prioridade de investimento",
 )
-grafico.update_layout(margin=dict(l=0, r=0, t=10, b=0), yaxis=dict(autorange="reversed"))
+grafico.update_layout(margin=dict(l=0, r=0, t=50, b=0), yaxis=dict(autorange="reversed"))
 st.plotly_chart(grafico, width="stretch")
 
 st.subheader("Ranking completo")
@@ -125,9 +127,10 @@ if st.session_state.cesta:
         id_vars=["uf"], value_vars=ativos, var_name="indicador", value_name="valor"
     )
     radar = px.line_polar(
-        perfil, r="valor", theta="indicador", color="uf", line_close=True, range_r=[0, 100], height=520
+        perfil, r="valor", theta="indicador", color="uf", line_close=True, range_r=[0, 100], height=560,
+        title="Indicadores das UFs da cesta",
     )
-    radar.update_layout(margin=dict(l=40, r=40, t=30, b=30), legend_title="UF")
+    radar.update_layout(margin=dict(l=40, r=40, t=80, b=30), legend_title="UF")
     st.plotly_chart(radar, width="stretch")
     st.caption("No radar o valor é o indicador bruto: quanto menor a área, maior a carência.")
 

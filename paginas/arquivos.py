@@ -1,5 +1,7 @@
 # paginas/arquivos.py - servico de upload e download de arquivos
 # criado 21-09-2026
+# edited 06-12-2026: a leitura do csv tenta UTF-8 e depois latin-1 (utils.ler_csv); antes, um
+# csv salvo pelo Excel em portugues falhava sem que o usuario tivesse como contornar
 
 import io
 import zipfile
@@ -48,12 +50,15 @@ with enviar:
     if arquivo is not None:
         separador = st.selectbox("Separador", [",", ";", "\t"], key="upload_separador")
         try:
-            enviado = pd.read_csv(arquivo, sep=separador)
+            enviado, codificacao = utils.ler_csv(arquivo, separador)
         except Exception as erro:
             st.error(f"Não foi possível ler o arquivo: {erro}")
             st.stop()
 
-        st.write(f"Arquivo `{arquivo.name}` · {len(enviado)} linhas · {len(enviado.columns)} colunas")
+        st.write(
+            f"Arquivo `{arquivo.name}` · {len(enviado)} linhas · {len(enviado.columns)} colunas · "
+            f"lido como {codificacao}"
+        )
         st.dataframe(enviado.head(20), hide_index=True, width="stretch")
 
         faltando = [c for c in OBRIGATORIAS if c not in enviado.columns]

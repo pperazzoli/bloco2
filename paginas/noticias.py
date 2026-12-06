@@ -1,5 +1,7 @@
 # paginas/noticias.py - conteudo raspado da web: estatisticas e nuvem de palavras
 # criado 21-09-2026
+# edited 06-12-2026: os graficos ganharam titulo dentro da propria figura, e os rotulos em
+# negrito que so repetiam esse titulo acima de cada grafico sairam
 
 import pandas as pd
 import plotly.express as px
@@ -122,12 +124,12 @@ with aba_nuvem:
             width="stretch",
         )
 
-        st.subheader("Termos mais frequentes")
         top = pd.DataFrame(pares[:25], columns=["termo", "frequencia"])
         barras = px.bar(
-            top.sort_values("frequencia"), x="frequencia", y="termo", orientation="h", height=560
+            top.sort_values("frequencia"), x="frequencia", y="termo", orientation="h", height=560,
+            title=f"Os {len(top)} termos mais frequentes",
         )
-        barras.update_layout(margin=dict(l=0, r=0, t=10, b=0), yaxis_title="")
+        barras.update_layout(margin=dict(l=0, r=0, t=50, b=0), yaxis_title="")
         st.plotly_chart(barras, width="stretch")
 
 with aba_estatisticas:
@@ -136,30 +138,29 @@ with aba_estatisticas:
     por_fonte = recorte["fonte"].value_counts().reset_index()
     por_fonte.columns = ["fonte", "noticias"]
     with esquerda:
-        st.markdown("**Notícias por fonte**")
-        rosca = px.pie(por_fonte, names="fonte", values="noticias", hole=0.45, height=360)
-        rosca.update_layout(margin=dict(l=0, r=0, t=10, b=0))
+        rosca = px.pie(por_fonte, names="fonte", values="noticias", hole=0.45, height=360,
+                       title="Notícias por fonte")
+        rosca.update_layout(margin=dict(l=0, r=0, t=50, b=0))
         st.plotly_chart(rosca, width="stretch")
         st.dataframe(por_fonte, hide_index=True, width="stretch")
 
     por_mes = recorte.groupby("mes").size().reset_index(name="noticias").sort_values("mes")
     with direita:
-        st.markdown("**Notícias por mês de publicação**")
-        linha = px.line(por_mes, x="mes", y="noticias", markers=True, height=360)
-        linha.update_layout(margin=dict(l=0, r=0, t=10, b=0), xaxis_title="", yaxis_title="")
+        linha = px.line(por_mes, x="mes", y="noticias", markers=True, height=360,
+                        title="Notícias por mês de publicação")
+        linha.update_layout(margin=dict(l=0, r=0, t=50, b=0), xaxis_title="", yaxis_title="")
         st.plotly_chart(linha, width="stretch")
         st.dataframe(por_mes, hide_index=True, width="stretch")
 
-    st.markdown("**Cobertura por tema da ODS 4**")
     por_tema = utils.contagem_por_coluna(recorte, "temas_ods4", ["tema_ods4", "noticias"])
     barras_tema = px.bar(por_tema.sort_values("noticias"), x="noticias", y="tema_ods4",
-                         orientation="h", height=380)
-    barras_tema.update_layout(margin=dict(l=0, r=0, t=10, b=0), yaxis_title="")
+                         orientation="h", height=380, title="Cobertura por tema da ODS 4")
+    barras_tema.update_layout(margin=dict(l=0, r=0, t=50, b=0), yaxis_title="")
     st.plotly_chart(barras_tema, width="stretch")
 
-    st.markdown("**Tamanho das matérias**")
-    histograma = px.histogram(recorte, x="n_palavras", color="fonte", nbins=25, height=340)
-    histograma.update_layout(margin=dict(l=0, r=0, t=10, b=0), xaxis_title="palavras por matéria")
+    histograma = px.histogram(recorte, x="n_palavras", color="fonte", nbins=25, height=340,
+                              title="Tamanho das matérias, em palavras")
+    histograma.update_layout(margin=dict(l=0, r=0, t=50, b=0), xaxis_title="palavras por matéria")
     st.plotly_chart(histograma, width="stretch")
 
     st.download_button(
@@ -192,9 +193,10 @@ with aba_territorio:
             text="uf",
             labels={"media_indicadores": "Média dos indicadores da ODS 4 (%)", "mencoes": "Menções na imprensa"},
             height=520,
+            title="Atenção da imprensa × situação medida, por UF",
         )
         dispersao.update_traces(textposition="top center")
-        dispersao.update_layout(margin=dict(l=0, r=0, t=10, b=0))
+        dispersao.update_layout(margin=dict(l=0, r=0, t=50, b=0))
         st.plotly_chart(dispersao, width="stretch")
 
         st.dataframe(

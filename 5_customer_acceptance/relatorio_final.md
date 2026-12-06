@@ -236,7 +236,8 @@ precisamente, afirmação de impacto sem rastro até o dado.
 
 ## 7. Simplicidade de uso: o roteiro da demonstração
 
-Cinco passos, cerca de dez minutos, na ordem em que o analista usaria:
+Cinco passos, cerca de dez minutos, na ordem em que o analista usaria. As telas de cada passo,
+capturadas com a aplicação rodando, estão na pasta `prints/` e na seção *Telas* do README:
 
 1. **Visão geral.** A seção *Do dado ao insight* mostra o ciclo inteiro em uma linha — coleta,
    contexto, modelagem, IA e decisão —, com os números calculados na hora e um atalho para cada
@@ -298,7 +299,7 @@ promete que o erro seja **perceptível** antes de chegar ao reporte.
 | 4.6 Reporte ESG | minuta em menos de 1 minuto | **atingida** — download imediato na página do índice |
 | 4.7 Qualidade do ranking | top 10 com 70% de sobreposição ao do especialista | **a medir com especialista** (seção 8) |
 | 4.8 Cobertura da imprensa | ao menos 3 fontes | **atingida** — 4 fontes, 105 matérias |
-| 4.9 Resposta da interface | menos de 1 s com cache | sem medição formal; leituras e cálculos em cache desde o TP2 |
+| 4.9 Resposta da interface | menos de 1 s com cache | **atingida** — mediana de 0,07 a 0,28 s, máximo de 0,31 s por troca de filtro, medido com o `AppTest` do Streamlit |
 | 4.10 Cobertura do serviço | ao menos 2 rotas | **atingida** — 15 rotas |
 | 4.11 Paridade entre canais | diferença zero | **atingida** — 27 de 27 UFs idênticas entre painel e API; o assistente usa a mesma função |
 | 4.12 Custo da linguagem | caber numa interação | **atingida** — 0,08 s por classificação, ~3 s por resumo, de 2 a 25 s por resposta do assistente |
@@ -310,9 +311,9 @@ promete que o erro seja **perceptível** antes de chegar ao reporte.
 | 4.18 Continuidade da conversa | todas as perguntas dependentes | **atingida** — 5 de 5 com memória, contra 0 de 5 sem |
 | 4.19 Tempo de resposta do assistente | menos de 30 s | **atingida** — média de 10,4 s, máximo de 24,1 s |
 
-Dezesseis das dezenove metas estão atingidas e medidas. Duas — esforço do usuário e qualidade
-do ranking contra um especialista — só se medem com pessoas, e são o objeto do roteiro da
-seção 8. A 4.9 nunca foi cronometrada, e fica declarada assim.
+Dezessete das dezenove metas estão atingidas e medidas. As duas que faltam — esforço do
+usuário e qualidade do ranking contra um especialista — só se medem com pessoas, e são o
+objeto do roteiro da seção 8.
 
 ---
 

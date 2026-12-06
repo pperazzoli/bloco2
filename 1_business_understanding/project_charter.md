@@ -290,7 +290,11 @@ um especialista. Alvo: pelo menos 70%.
 integradas. Alvo: pelo menos 3. **Situação atual: 4 fontes, 105 matérias.**
 
 **4.9 Resposta da interface** — indicador: tempo de resposta a uma troca de filtro
-com os dados já em cache. Alvo: menos de 1 segundo.
+com os dados já em cache. Alvo: menos de 1 segundo. *edited 06-12-2026:* **Situação atual:
+atingida — mediana de 0,07 a 0,28 s e máximo de 0,31 s, em dez trocas de filtro em cada
+página medida (ordem e indicador em *Indicadores*, método em *Índice de prioridade*, tema em
+*Notícias*, este redesenhando a nuvem de palavras).** Medido com o `AppTest` do Streamlit,
+que executa a página como o servidor executa; o desenho no navegador fica de fora da medida.
 
 **4.10 Cobertura do serviço** — indicador: número de rotas HTTP documentadas que cobrem os
 ativos do projeto (indicadores, índice, corpus, catálogo de fontes). Alvo: pelo menos 2

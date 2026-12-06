@@ -228,6 +228,25 @@ def para_csv(tabela):
     return tabela.to_csv(index=False).encode("utf-8")
 
 
+# edited 06-12-2026: CSV salvo pelo Excel em portugues costuma vir em latin-1, separado por
+# ponto e virgula e com virgula decimal ("38,5"). utf-8-sig cobre UTF-8 com e sem BOM; latin-1
+# aceita qualquer byte, por isso fica por ultimo. Com separador ";" a virgula e lida como
+# decimal - e "38.5" continua valendo, porque a pagina converte o que sobrar com to_numeric.
+# Devolve a tabela e a codificacao que funcionou.
+CODIFICACOES = ("utf-8-sig", "latin-1")
+
+
+def ler_csv(arquivo, separador):
+    decimal = "," if separador == ";" else "."
+    for codificacao in CODIFICACOES:
+        try:
+            arquivo.seek(0)
+            return pd.read_csv(arquivo, sep=separador, encoding=codificacao, decimal=decimal), codificacao
+        except UnicodeDecodeError:
+            continue
+    raise ValueError("o arquivo não está em UTF-8 nem em latin-1")
+
+
 def conversa_em_markdown(conversa):
     # registro da conversa com o assistente: cada resposta sai com o modelo, o instante, a
     # conferencia e as fontes, para que o texto gerado nao circule separado da procedencia
